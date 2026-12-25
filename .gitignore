@@ -1,0 +1,21 @@
+# Local builds and design drafts
+/*.zip
+/TouchWOW-Goldshire.*
+/dist/
+
+# macOS and editors
+.DS_Store
+._*
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+
+# Keep local settings and game data out of the repository
+.env
+.env.*
+WTF/
+Logs/
+SavedVariables/
+
+/TouchWOW-Logo.md

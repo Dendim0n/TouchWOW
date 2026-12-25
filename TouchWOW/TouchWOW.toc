@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: TouchWOW
+## Notes: MacBook trackpad camera and shortcut hints for WoW Forever. Type /tw to start.
+## Notes-zhCN: 单指转身、智能光标和键位提示。输入 /tw 开始。
+## Notes-zhTW: 單指轉身、智慧游標與按鍵提示。輸入 /tw 開始。
+## Version: 0.1.1
+## IconTexture: Interface\Icons\INV_Misc_Spyglass_03
+## SavedVariablesPerCharacter: TouchWOWDB
+
+Mode.lua
+Client.lua
+HUD.lua
+Panel.lua
+Core.lua

@@ -1,0 +1,11 @@
+<Bindings>
+    <Binding name="TOUCHWOW_TOGGLE" header="TOUCHWOW" category="BINDING_HEADER_TOUCHWOW">
+        TouchWOW_Binding("toggle");
+    </Binding>
+    <Binding name="TOUCHWOW_HOLD" runOnUp="true" category="BINDING_HEADER_TOUCHWOW">
+        TouchWOW_Binding("hold", keystate == "down");
+    </Binding>
+    <Binding name="TOUCHWOW_RELEASE" category="BINDING_HEADER_TOUCHWOW">
+        TouchWOW_Binding("release");
+    </Binding>
+</Bindings>

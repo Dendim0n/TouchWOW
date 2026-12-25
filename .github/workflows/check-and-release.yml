@@ -1,0 +1,54 @@
+name: Check and release TouchWOW
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Lua 5.1
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y lua5.1
+      - name: Run the state and client tests
+        run: |
+          lua5.1 Tests/ModeTest.lua
+          lua5.1 Tests/ClientTest.lua
+      - name: Check manifest, bindings and archive
+        run: python3 Tests/package.py
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify release version and publish the installable ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(awk '/^## Version: / {print $3}' TouchWOW/TouchWOW.toc)"
+          test "v$version" = "$GITHUB_REF_NAME"
+          notes="docs/releases/v$version.md"
+          test -s "$notes"
+          python3 Tests/package.py
+          gh release create "$GITHUB_REF_NAME" "TouchWOW-$version.zip" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "TouchWOW v$version · 用 MacBook 触摸板爽玩魔兽世界" \
+            --notes-file "$notes"
