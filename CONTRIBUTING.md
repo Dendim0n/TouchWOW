@@ -38,3 +38,5 @@ python3 Tests/package.py
 ## 发布
 
 维护者在 `TouchWOW.toc` 和 `Core.lua` 同步版本号，更新中英文下载链接，并在 `docs/releases/` 写好对应版本的说明。推送形如 `v0.1.1` 的版本标签后，GitHub Actions 会先测试，核对标签和版本号，再把可安装的 ZIP 发布到 Releases。
+
+建议先推送主分支，再单独推送标签。若 GitHub 只运行了主分支检查，版本标签已存在而 Release 尚未创建，可用标题为 `Publish existing tag v0.1.1` 的主分支提交触发补发，版本号按实际标签替换。工作流会比对标签与主分支的源码、测试、许可和版本说明，任何差异都会阻止发布。
