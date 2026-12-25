@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/logo.png" width="104" height="104" alt="TouchWOW"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/Dendim0n/TouchWOW@v0.1.1/docs/logo.png" width="104" height="104" alt="TouchWOW"></p>
 
 # TouchWOW
 
